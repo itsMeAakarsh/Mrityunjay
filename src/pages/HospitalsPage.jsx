@@ -3,6 +3,8 @@ import { HospitalIcon } from '../components/Icons'
 import { citiesData, cityNames } from '../data/cities'
 import { calculateDistance, formatDistance } from '../utils/geo'
 
+const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
+
 export function HospitalsPage() {
   const geolocationSupported = typeof navigator !== 'undefined' && 'geolocation' in navigator
   const [selectedCity, setSelectedCity] = useState(cityNames[0])
@@ -42,6 +44,11 @@ export function HospitalsPage() {
     return currentCity.hospitals
       .map((hospital) => {
         const totalBeds = hospital.emergencyBeds + hospital.icuBeds
+        const rating = hospital.rating ?? 4.0
+        const bloodUnitsByType =
+          hospital.bloodUnitsByType ??
+          { 'A+': 20, 'A-': 8, 'B+': 20, 'B-': 8, 'O+': 20, 'O-': 8, 'AB+': 20, 'AB-': 8 }
+        const totalBloodUnits = Object.values(bloodUnitsByType).reduce((total, units) => total + units, 0)
         const distance = userLocation
           ? calculateDistance(userLocation.lat, userLocation.lng, hospital.lat, hospital.lng)
           : null
@@ -49,6 +56,9 @@ export function HospitalsPage() {
         return {
           ...hospital,
           totalBeds,
+          rating,
+          bloodUnitsByType,
+          totalBloodUnits,
           distance,
         }
       })
@@ -68,10 +78,15 @@ export function HospitalsPage() {
 
     return [...hospitals].sort((firstHospital, secondHospital) => {
       const firstScore =
-        firstHospital.totalBeds - (typeof firstHospital.distance === 'number' ? firstHospital.distance * 1.2 : 0)
+        firstHospital.totalBeds +
+        firstHospital.rating * 15 +
+        firstHospital.totalBloodUnits * 0.08 -
+        (typeof firstHospital.distance === 'number' ? firstHospital.distance * 1.2 : 0)
       const secondScore =
         secondHospital.totalBeds -
-        (typeof secondHospital.distance === 'number' ? secondHospital.distance * 1.2 : 0)
+        (typeof secondHospital.distance === 'number' ? secondHospital.distance * 1.2 : 0) +
+        secondHospital.rating * 15 +
+        secondHospital.totalBloodUnits * 0.08
 
       return secondScore - firstScore
     })[0]
@@ -131,8 +146,12 @@ export function HospitalsPage() {
               <p className="text-sm font-semibold text-emerald-700">Best hospital match</p>
               <p className="mt-2 text-xl font-bold text-slate-900">{bestHospital.name}</p>
               <p className="mt-2 text-sm text-slate-600">{bestHospital.specialty}</p>
+              <p className="mt-2 text-sm font-semibold text-amber-600">Rating: {bestHospital.rating} / 5</p>
               <p className="mt-3 text-sm font-semibold text-slate-700">
                 {bestHospital.totalBeds} total critical beds available
+              </p>
+              <p className="mt-1 text-sm font-semibold text-rose-700">
+                {bestHospital.totalBloodUnits} blood units available across all groups
               </p>
             </div>
           )}
@@ -194,8 +213,13 @@ export function HospitalsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
-                  {formatDistance(hospital.distance)}
+                <div className="space-y-2">
+                  <div className="rounded-3xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
+                    {formatDistance(hospital.distance)}
+                  </div>
+                  <div className="rounded-3xl border border-amber-100 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700">
+                    Rating: {hospital.rating} / 5
+                  </div>
                 </div>
               </div>
 
@@ -211,6 +235,23 @@ export function HospitalsPage() {
                 <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
                   <p className="text-sm text-slate-500">Contact</p>
                   <p className="mt-1 text-lg font-bold text-slate-900">{hospital.contact}</p>
+                </div>
+              </div>
+
+              <div className="mt-6 rounded-3xl border border-rose-100 bg-rose-50 p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold text-rose-700">Blood units by blood group</p>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-rose-700">
+                    Total: {hospital.totalBloodUnits} units
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {bloodGroups.map((group) => (
+                    <div key={group} className="rounded-2xl border border-rose-100 bg-white p-3">
+                      <p className="text-xs font-semibold text-slate-500">{group}</p>
+                      <p className="mt-1 text-xl font-black text-slate-900">{hospital.bloodUnitsByType[group]}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
 

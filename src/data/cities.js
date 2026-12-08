@@ -1,3 +1,126 @@
+const hospitalMetadata = {
+  'Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGI)': {
+    rating: 4.8,
+    bloodUnitsByType: { 'A+': 44, 'A-': 24, 'B+': 76, 'B-': 20, 'O+': 57, 'O-': 18, 'AB+': 90, 'AB-': 25 },
+  },
+  'King George Medical University (KGMU)': {
+    rating: 3.8,
+    bloodUnitsByType: { 'A+': 57, 'A-': 24, 'B+': 43, 'B-': 20, 'O+': 81, 'O-': 37, 'AB+': 66, 'AB-': 33 },
+  },
+  'ApolloMedics Super Speciality Hospital': {
+    rating: 4.2,
+    bloodUnitsByType: { 'A+': 72, 'A-': 20, 'B+': 56, 'B-': 15, 'O+': 41, 'O-': 10, 'AB+': 87, 'AB-': 24 },
+  },
+  'Medanta Hospital Lucknow': {
+    rating: 4.7,
+    bloodUnitsByType: { 'A+': 37, 'A-': 10, 'B+': 68, 'B-': 23, 'O+': 53, 'O-': 19, 'AB+': 84, 'AB-': 29 },
+  },
+  'Dr. Ram Manohar Lohia Institute of Medical Sciences': {
+    rating: 3.7,
+    bloodUnitsByType: { 'A+': 60, 'A-': 17, 'B+': 48, 'B-': 25, 'O+': 83, 'O-': 32, 'AB+': 71, 'AB-': 15 },
+  },
+  'Mayo Medical Centre': {
+    rating: 3.6,
+    bloodUnitsByType: { 'A+': 28, 'A-': 10, 'B+': 47, 'B-': 13, 'O+': 67, 'O-': 23, 'AB+': 86, 'AB-': 20 },
+  },
+  'AIIMS New Delhi': {
+    rating: 4.9,
+    bloodUnitsByType: { 'A+': 59, 'A-': 25, 'B+': 87, 'B-': 20, 'O+': 65, 'O-': 15, 'AB+': 43, 'AB-': 24 },
+  },
+  'Indraprastha Apollo Hospital': {
+    rating: 4.5,
+    bloodUnitsByType: { 'A+': 43, 'A-': 13, 'B+': 78, 'B-': 22, 'O+': 60, 'O-': 18, 'AB+': 95, 'AB-': 30 },
+  },
+  'Safdarjung Hospital': {
+    rating: 4.6,
+    bloodUnitsByType: { 'A+': 74, 'A-': 20, 'B+': 58, 'B-': 16, 'O+': 42, 'O-': 11, 'AB+': 89, 'AB-': 26 },
+  },
+  'Fortis Escorts Heart Institute': {
+    rating: 4.4,
+    bloodUnitsByType: { 'A+': 45, 'A-': 12, 'B+': 28, 'B-': 9, 'O+': 58, 'O-': 25, 'AB+': 41, 'AB-': 17 },
+  },
+  'Max Super Speciality Hospital Saket': {
+    rating: 4.5,
+    bloodUnitsByType: { 'A+': 40, 'A-': 16, 'B+': 64, 'B-': 25, 'O+': 46, 'O-': 14, 'AB+': 70, 'AB-': 24 },
+  },
+  'Lok Nayak Jai Prakash Narayan Hospital (LNJP)': {
+    rating: 4.3,
+    bloodUnitsByType: { 'A+': 67, 'A-': 18, 'B+': 52, 'B-': 27, 'O+': 82, 'O-': 31, 'AB+': 74, 'AB-': 16 },
+  },
+  'Sir Sunderlal Hospital, BHU': {
+    rating: 4.4,
+    bloodUnitsByType: { 'A+': 37, 'A-': 18, 'B+': 63, 'B-': 32, 'O+': 88, 'O-': 27, 'AB+': 55, 'AB-': 22 },
+  },
+  'Heritage Hospitals': {
+    rating: 4.1,
+    bloodUnitsByType: { 'A+': 56, 'A-': 16, 'B+': 43, 'B-': 11, 'O+': 73, 'O-': 25, 'AB+': 59, 'AB-': 16 },
+  },
+  'Apex Hospital': {
+    rating: 3.9,
+    bloodUnitsByType: { 'A+': 48, 'A-': 18, 'B+': 31, 'B-': 7, 'O+': 61, 'O-': 16, 'AB+': 45, 'AB-': 9 },
+  },
+  'Shivam Hospital': {
+    rating: 3.8,
+    bloodUnitsByType: { 'A+': 22, 'A-': 7, 'B+': 45, 'B-': 16, 'O+': 31, 'O-': 11, 'AB+': 54, 'AB-': 19 },
+  },
+  'Galaxy Hospital': {
+    rating: 4.0,
+    bloodUnitsByType: { 'A+': 24, 'A-': 8, 'B+': 49, 'B-': 18, 'O+': 36, 'O-': 13, 'AB+': 61, 'AB-': 22 },
+  },
+  'Orthomax Hospital': {
+    rating: 3.7,
+    bloodUnitsByType: { 'A+': 35, 'A-': 13, 'B+': 20, 'B-': 5, 'O+': 43, 'O-': 11, 'AB+': 29, 'AB-': 6 },
+  },
+  'Sarojini Naidu Medical College Hospital': {
+    rating: 4.3,
+    bloodUnitsByType: { 'A+': 44, 'A-': 12, 'B+': 75, 'B-': 25, 'O+': 58, 'O-': 21, 'AB+': 89, 'AB-': 33 },
+  },
+  'Pushpanjali Hospital & Research Centre': {
+    rating: 4.1,
+    bloodUnitsByType: { 'A+': 50, 'A-': 18, 'B+': 34, 'B-': 8, 'O+': 66, 'O-': 17, 'AB+': 51, 'AB-': 10 },
+  },
+  'Sarojini Hospital & Endoscopy Centre': {
+    rating: 3.8,
+    bloodUnitsByType: { 'A+': 19, 'A-': 6, 'B+': 39, 'B-': 14, 'O+': 27, 'O-': 10, 'AB+': 46, 'AB-': 17 },
+  },
+  'Lotus Super Speciality Hospital': {
+    rating: 4.2,
+    bloodUnitsByType: { 'A+': 28, 'A-': 9, 'B+': 56, 'B-': 20, 'O+': 42, 'O-': 15, 'AB+': 70, 'AB-': 25 },
+  },
+  'Dr. Kamlesh Tandon Multi Speciality Hospital': {
+    rating: 3.9,
+    bloodUnitsByType: { 'A+': 25, 'A-': 9, 'B+': 14, 'B-': 4, 'O+': 31, 'O-': 8, 'AB+': 20, 'AB-': 5 },
+  },
+  'Rainbow Hospital Agra': {
+    rating: 4.0,
+    bloodUnitsByType: { 'A+': 19, 'A-': 5, 'B+': 39, 'B-': 14, 'O+': 28, 'O-': 10, 'AB+': 48, 'AB-': 17 },
+  },
+  'Yashoda Super Speciality Hospital': {
+    rating: 4.4,
+    bloodUnitsByType: { 'A+': 33, 'A-': 10, 'B+': 62, 'B-': 21, 'O+': 48, 'O-': 17, 'AB+': 77, 'AB-': 27 },
+  },
+  'Manipal Hospital Ghaziabad': {
+    rating: 4.3,
+    bloodUnitsByType: { 'A+': 29, 'A-': 14, 'B+': 50, 'B-': 20, 'O+': 37, 'O-': 11, 'AB+': 58, 'AB-': 20 },
+  },
+  'Kailash Hospital': {
+    rating: 4.0,
+    bloodUnitsByType: { 'A+': 41, 'A-': 15, 'B+': 26, 'B-': 6, 'O+': 53, 'O-': 14, 'AB+': 39, 'AB-': 8 },
+  },
+  'Max Super Speciality Hospital Vaishali': {
+    rating: 4.5,
+    bloodUnitsByType: { 'A+': 35, 'A-': 14, 'B+': 57, 'B-': 23, 'O+': 40, 'O-': 12, 'AB+': 63, 'AB-': 23 },
+  },
+  'Santosh Hospitals': {
+    rating: 4.1,
+    bloodUnitsByType: { 'A+': 26, 'A-': 13, 'B+': 40, 'B-': 25, 'O+': 54, 'O-': 20, 'AB+': 31, 'AB-': 13 },
+  },
+  'Shanti Gopal Hospital': {
+    rating: 3.9,
+    bloodUnitsByType: { 'A+': 30, 'A-': 11, 'B+': 18, 'B-': 5, 'O+': 38, 'O-': 10, 'AB+': 26, 'AB-': 6 },
+  },
+}
+
 export const citiesData = [
   {
     city: 'Lucknow',
@@ -324,6 +447,15 @@ export const citiesData = [
       },
     ],
   },
-]
+].map((cityEntry) => ({
+  ...cityEntry,
+  hospitals: cityEntry.hospitals.map((hospital) => ({
+    ...hospital,
+    ...(hospitalMetadata[hospital.name] ?? {
+      rating: 4.0,
+      bloodUnitsByType: { 'A+': 20, 'A-': 8, 'B+': 20, 'B-': 8, 'O+': 20, 'O-': 8, 'AB+': 20, 'AB-': 8 },
+    }),
+  })),
+}))
 
 export const cityNames = citiesData.map(({ city }) => city)
